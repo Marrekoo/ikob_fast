@@ -368,6 +368,13 @@ The file structure of this directory is the same as the ['bestemmingen' (destina
 Same structure as [resultaten/\<motive\>/\<groups\>/bestemmingen/\<time-of-day\>](#resultatenmotiveconcurrentiebestemmingentime-of-day). Ontpl_totaal_ and Ontpl_totaalproduct_ are called Ontpl_conc_ and Ontpl_concproduct_.
 
 Contains results on competition for destinations by the traveling population. A low value indicates that a zone is at a disadvantage compared to other zones in reaching destinations.
+
+Every result exists in two variants:
+
+- `Ontpl_conc_`, `Ontpl_concproduct_`: competition **per mode**. Competitors are counted using the same mode as the result. For every mode the population-weighted average over all zones is the number of destinations per inhabitant, so modes cannot be compared with each other.
+- `Ontpl_concgedeeld_`, `Ontpl_concgedeeldproduct_` (_gedeeld_ is Dutch for shared): competition in a **shared market**. All modes compete for the same destinations; competitors are counted with the combination of all modes (`Auto_OV_Fiets`). A single mode delivers a part of the combination of all modes, so modes can be compared. For `Auto_OV_Fiets` both variants are equal.
+
+See [the algorithm documentation, section E2](./docs/algorithm/E2-shared-market.md) for an explanation and an example.
 Uses the same prefix as [resultaten/\<motive\>/\<groups\>/bestemmingen/\<time-of-day\>](#resultatenmotiveconcurrentiebestemmingentime-of-day) to indicate that this competition is on destination and affects the 'ontplooiing' (development) of citizens.
 
 
@@ -376,6 +383,7 @@ Uses the same prefix as [resultaten/\<motive\>/\<groups\>/bestemmingen/\<time-of
 Same structure as [resultaten/\<motive\>/\<groups\>/inwoners/\<time-of-day\>](#resultatenmotivegroupsinwonerstime-of-day). Pot_totaal_ and Pot_totaalproduct_ are called Pot_conc_ and Pot_concproduct_.
 
 Contains results on competition for the traveling population by destinations. A low value indicates that a zone is at a disadvantage compared to other zones in reaching the traveling population.
+The same two variants exist: `Pot_conc_`/`Pot_concproduct_` (per mode) and `Pot_concgedeeld_`/`Pot_concgedeeldproduct_` (shared market).
 Uses the same prefix as [resultaten/\<motive\>/\<groups\>/inwoners/\<time-of-day\>](#resultatenmotivegroupsinwonerstime-of-day) to indicate that this competition is on the traveling population and affects the potential reach of a destination.
 
 ### tussenresultaten/groepenverdeling/urbanization-scenario

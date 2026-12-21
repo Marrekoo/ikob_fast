@@ -1,5 +1,7 @@
 # D7: Voor elke zone met arbeidsplaatsen wordt bepaald in welke mate deze zone in het voordeel is of in het nadeel ten opzichte van andere zones met arbeidsplaatsen in bereikbaarheid voor inwoners (per inkomensklasse)
 
+> IKOB computes this competition in two variants: per mode (as described below) and with all modes in a shared market. See [E2](./E2-shared-market.md).
+
 In woorden de ‘concurrentiekracht qua bereikbaarheid van bedrijven en instellingen in een zone voor inwoners eromheen is voor een groep is:
 
 $$

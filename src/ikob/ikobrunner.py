@@ -200,7 +200,8 @@ def _run_income(
             config,
             single_weights,
             combined_weights,
-            reachable_destinations,
+            # D6 divides by the population that can reach each destination (D5).
+            reachable_population,
             selected_income=income,
             results=competition_destinations,
         )
@@ -210,7 +211,8 @@ def _run_income(
             config,
             single_weights,
             combined_weights,
-            reachable_population,
+            # D7 divides by the destinations that can be reached from each origin (D4).
+            reachable_destinations,
             selected_income=income,
             results=competition_citizens,
         )

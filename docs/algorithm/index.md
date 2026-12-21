@@ -23,3 +23,5 @@ De berekeningen van IKOB doorlopen de volgende stappen:
 1. Voor elke buurt wordt bepaald in welke mate de buurt in het voordeel is of het nadeel ten opzichte van andere buurten in het bereiken van arbeidsplaatsen (per inkomensklasse) [(D6)](./D6-competition-on-jobs.md)
 
 1. Voor elke zone met arbeidsplaatsen wordt bepaald in welke mate deze zone in het voordeel is of in het nadeel ten opzichte van andere zones met arbeidsplaatsen in bereikbaarheid voor inwoners (per inkomensklasse) [(D7)](./D7-competition-on-citizens.md)
+
+1. De concurrentie (D6 en D7) wordt op twee manieren berekend: per vervoerswijze, en met alle vervoerswijzen in een gedeelde markt (E2). _(In English: [E2: Competition in a shared market](./E2-shared-market.md).)_

@@ -147,3 +147,57 @@ def test_end_to_end_skipping_steps(monkeypatch):
 
     # Clean up files if test succeeds
     remove_directory(project_dir / "vlaanderen")
+
+
+def test_end_to_end_competition_conserves_totals(monkeypatch):
+    """The competition measures must conserve the totals, for every modality and income class.
+
+    The population-weighted mean of the competition on destinations (D6) equals the number of destinations per
+    inhabitant, the destination-weighted mean of the competition on citizens (D7) the number of inhabitants per
+    destination. This checks that the steps are wired together correctly, which the unit tests cannot.
+    """
+    from ikob import utils
+
+    monkeypatch.setattr(utils, "FLOAT_DTYPE", np.float64)
+    monkeypatch.setattr(utils, "INT_DTYPE", np.int64)
+
+    project_dir = pathlib.Path("tests").joinpath("vlaanderen").resolve()
+    remove_directory(project_dir / "vlaanderen")
+    run_scripts(project_dir / "vlaanderen.json")
+
+    incomes = list(utils.INCOME_GROUPS)
+    segs = project_dir / "SEGS" / "2023"
+    # The SEGS files use their own column names, but the income classes are in the same order.
+    population = pd.read_csv(segs / "Beroepsbevolking_inkomensklasse.csv", index_col=0)
+    destinations = pd.read_csv(segs / "Arbeidsplaatsen_inkomensklasse.csv", index_col=0)
+    population.columns = destinations.columns = incomes
+
+    competition_dir = project_dir / "vlaanderen" / "resultaten" / "werk" / "alle groepen" / "concurrentie"
+    modalities = ["Fiets", "Auto", "OV", "Auto_Fiets", "OV_Fiets", "Auto_OV", "Auto_OV_Fiets"]
+    for modality in modalities:
+        on_destinations = pd.read_csv(
+            competition_dir / "bestemmingen" / "restdag" / f"Ontpl_conc_{modality}.csv", index_col=0
+        )
+        on_citizens = pd.read_csv(competition_dir / "inwoners" / "restdag" / f"Pot_conc_{modality}.csv", index_col=0)
+        for income in incomes:
+            people, jobs = population[income], destinations[income]
+            np.testing.assert_allclose(
+                (on_destinations[income] * people).sum() / people.sum(), jobs.sum() / people.sum(), rtol=1e-5
+            )
+            np.testing.assert_allclose(
+                (on_citizens[income] * jobs).sum() / jobs.sum(), people.sum() / jobs.sum(), rtol=1e-5
+            )
+
+    # Shared market variant: all modes compete for the same destinations.
+    for kind, prefix, weights in (("bestemmingen", "Ontpl", population), ("inwoners", "Pot", destinations)):
+        directory = competition_dir / kind / "restdag"
+        all_modes = pd.read_csv(directory / f"{prefix}_concgedeeld_Auto_OV_Fiets.csv", index_col=0)
+        per_mode_all_modes = pd.read_csv(directory / f"{prefix}_conc_Auto_OV_Fiets.csv", index_col=0)
+        # The combination of all modes is the same in both variants.
+        np.testing.assert_allclose(all_modes, per_mode_all_modes, rtol=1e-5)
+        for modality in modalities:
+            shared = pd.read_csv(directory / f"{prefix}_concgedeeld_{modality}.csv", index_col=0)
+            # No mode can reach more than all modes together, in any zone.
+            assert (shared.to_numpy() <= all_modes.to_numpy() * (1 + 1e-5) + 1e-12).all(), (kind, modality)
+
+    remove_directory(project_dir / "vlaanderen")

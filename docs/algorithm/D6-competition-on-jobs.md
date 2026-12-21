@@ -1,5 +1,7 @@
 # D6: Voor elke buurt wordt bepaald in welke mate de buurt in het voordeel is of het nadeel ten opzichte van andere buurten in het bereiken van arbeidsplaatsen (per inkomensklasse)
 
+> IKOB computes this competition in two variants: per mode (as described below) and with all modes in a shared market. See [E2](./E2-shared-market.md).
+
 In woorden de ‘concurrentiekracht qua bereikbaarheid van arbeidsplaatsen voor inwoners uit een zone' is:
 
 $$

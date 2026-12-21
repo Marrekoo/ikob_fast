@@ -1,5 +1,7 @@
 # E: Berekening van concurrentie
 
+> In English: see [E2: Competition in a shared market](./E2-shared-market.md) for a step-by-step explanation, including how competition is computed per mode or with all modes together.
+
 Het is het aandeel, dat je hebt vanuit een herkomstzone in de potentie van de bestemmingszone vermenigvuldigd met het aantal arbeidsplaatsen (of algemener ontplooiingsmogelijkheden) van dei bestemmingszone. Potentie is het aantal relevante inwoners, die die bestemmingszone kunnen bereiken, gewogen met de reistijdvervalscurve.
 
 Het gewicht van een verplaatsing binnen een zone is 1.

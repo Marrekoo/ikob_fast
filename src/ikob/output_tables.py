@@ -53,11 +53,13 @@ class IncomeTableAssembler:
         return self._table
 
 
-def assemble_income_tables(source: DataSource, incomes: Sequence[str]) -> list[tuple[DataKey, IncomeTable]]:
+def assemble_income_tables(
+    source: DataSource, incomes: Sequence[str], *, vector_id: str = utils.INCOME_VECTOR_RESULT_ID
+) -> list[tuple[DataKey, IncomeTable]]:
     assemblers: dict[DataKey, IncomeTableAssembler] = {}
 
     for key, values in source.cache.items():
-        if key.id != utils.INCOME_VECTOR_RESULT_ID:
+        if key.id != vector_id:
             continue
         if not isinstance(values, np.ndarray):
             raise TypeError("Income output tables require dense result vectors.")

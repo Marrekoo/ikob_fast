@@ -16,6 +16,8 @@ logger = logging.getLogger(__name__)
 IKOB_INFINITE = 9999.0
 
 INCOME_VECTOR_RESULT_ID = "Totaal"
+# Result vectors of the competition where all modes compete for the same destinations (shared market).
+INCOME_VECTOR_SHARED_RESULT_ID = "Totaal_gedeeld"
 INCOME_GROUPS: Final = ("laag", "middellaag", "middelhoog", "hoog")
 
 # 32 bits to reduce memory usage of large matrices
